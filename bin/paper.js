@@ -101,10 +101,17 @@ main(async () => {
   }
 
   if (cmd === "sell") {
-    if (!isAddress(a1)) throw new Error("Usage: paper sell <mint> <percent|all>");
+    if (a1 === undefined) throw new Error("Usage: paper sell <mint|symbol> <percent|all>");
     if (a1 === SOL_MINT) throw new Error("Your paper balance is already in SOL. Pick a token mint to buy.");
-    const p = book.positions[a1];
-    if (!p) throw new Error("You hold none of this token. Run \"paper portfolio\" to see positions.");
+    const match = findPosition(book, a1);
+    if (!match) throw new Error("You hold none of this token. Run \"paper portfolio\" to see positions.");
+    if (match.matches) {
+      const symbol = match.matches[0].symbol;
+      const mints = match.matches.map((p) => p.mint).join(", ");
+      throw new Error(`${match.matches.length} positions are called ${symbol}. Use the mint: ${mints}`);
+    }
+    const p = match.position;
+    const mint = p.mint;
     const share = a2 === undefined || a2 === "all" ? 100 : Number(String(a2).replace("%", ""));
     if (!(share > 0 && share <= 100)) throw new Error("Sell amount must be a percent from 1 to 100, or \"all\".");
     const tokens = share === 100 ? p.tokens : p.tokens * (share / 100);
