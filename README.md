@@ -69,7 +69,7 @@ memecoin-paper-trading: practise Solana memecoin trades with fake SOL at real pr
 
 Usage:
   paper buy <mint> <sol>            Buy with paper SOL, filled at a live Jupiter quote
-  paper sell <mint> <percent|all>   Sell part or all of a position (e.g. 50, 25%, all)
+  paper sell <mint|symbol> <percent|all> Sell part or all of a position by mint or symbol (e.g. 50, 25%, all)
   paper portfolio                   Positions valued at what you would get selling now (alias: pf)
   paper history [n]                 Your last n trades (default 20)
   paper reset [sol]                 Start over with a fresh balance (default 10 SOL)
@@ -83,6 +83,8 @@ Options:
 Fills use real Jupiter routes and include price impact, so a trade that would
 move a thin pool in real life moves it here too. No wallet, no keys, no real SOL.
 ```
+
+Note: Symbols are case-insensitive when selling. If multiple open positions share a symbol, sell by mint.
 
 ## Environment variables
 

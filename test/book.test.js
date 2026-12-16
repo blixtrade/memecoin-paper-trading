@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { applyBuy, applySell, newBook, valuation } from "../lib/book.js";
+import { applyBuy, applySell, findPosition, newBook, valuation } from "../lib/book.js";
 
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} is not ${b}`);
 
@@ -16,6 +16,29 @@ test("applyBuy stores a null symbol for a new position; the CLI resolves the fal
   const b = newBook(10);
   applyBuy(b, { mint: "M", symbol: null, solIn: 1, tokensOut: 100 });
   assert.equal(b.positions.M.symbol, null);
+});
+
+test("findPosition resolves one open position by symbol", () => {
+  const b = newBook();
+  applyBuy(b, { mint: "M", symbol: "DCTY", solIn: 1, tokensOut: 100 });
+  assert.deepEqual(findPosition(b, "DCTY"), { position: b.positions.M });
+});
+
+test("findPosition matches symbols without regard to case", () => {
+  const b = newBook();
+  applyBuy(b, { mint: "M", symbol: "DCTY", solIn: 1, tokensOut: 100 });
+  assert.deepEqual(findPosition(b, "dCtY"), { position: b.positions.M });
+});
+
+test("findPosition returns all open positions with a duplicate symbol", () => {
+  const b = newBook();
+  applyBuy(b, { mint: "M1", symbol: "PEPE", solIn: 1, tokensOut: 100 });
+  applyBuy(b, { mint: "M2", symbol: "PEPE", solIn: 1, tokensOut: 100 });
+  assert.deepEqual(findPosition(b, "pepe"), { matches: [b.positions.M1, b.positions.M2] });
+});
+
+test("findPosition returns null when no mint or symbol matches", () => {
+  assert.equal(findPosition(newBook(), "UNKNOWN"), null);
 });
 
 test("buying spends cash and opens a position", () => {
