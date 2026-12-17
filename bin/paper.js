@@ -5,13 +5,13 @@ import { homedir } from "node:os";
 import { SOL_MINT, c, compact, footer, isAddress, main, parseArgs, pct, table } from "../lib/core.js";
 import { quote, tokenPrices } from "../lib/jupiter.js";
 import { resolveSymbol, symbolOf } from "../lib/tokens.js";
-import { applyBuy, applySell, checkBook, newBook, valuation } from "../lib/book.js";
+import { applyBuy, applySell, checkBook, findPosition, newBook, valuation } from "../lib/book.js";
 
 const HELP = `memecoin-paper-trading: practise Solana memecoin trades with fake SOL at real prices
 
 Usage:
   paper buy <mint> <sol>            Buy with paper SOL, filled at a live Jupiter quote
-  paper sell <mint> <percent|all>   Sell part or all of a position (e.g. 50, 25%, all)
+  paper sell <mint|symbol> <percent|all> Sell part or all of a position (e.g. 50, 25%, all)
   paper portfolio                   Positions valued at what you would get selling now (alias: pf)
   paper history [n]                 Your last n trades (default 20)
   paper reset [sol]                 Start over with a fresh balance (default 10 SOL)
@@ -101,20 +101,27 @@ main(async () => {
   }
 
   if (cmd === "sell") {
-    if (!isAddress(a1)) throw new Error("Usage: paper sell <mint> <percent|all>");
+    if (a1 === undefined) throw new Error("Usage: paper sell <mint|symbol> <percent|all>");
     if (a1 === SOL_MINT) throw new Error("Your paper balance is already in SOL. Pick a token mint to buy.");
-    const p = book.positions[a1];
-    if (!p) throw new Error("You hold none of this token. Run \"paper portfolio\" to see positions.");
+    const match = findPosition(book, a1);
+    if (!match) throw new Error("You hold none of this token. Run \"paper portfolio\" to see positions.");
+    if (match.matches) {
+      const symbol = match.matches[0].symbol;
+      const mints = match.matches.map((p) => p.mint).join(", ");
+      throw new Error(`${match.matches.length} positions are called ${symbol}. Use the mint: ${mints}`);
+    }
+    const p = match.position;
+    const mint = p.mint;
     const share = a2 === undefined || a2 === "all" ? 100 : Number(String(a2).replace("%", ""));
     if (!(share > 0 && share <= 100)) throw new Error("Sell amount must be a percent from 1 to 100, or \"all\".");
     const tokens = share === 100 ? p.tokens : p.tokens * (share / 100);
-    const decimals = p.decimals ?? (await tokenPrices([a1])).get(a1)?.decimals;
+    const decimals = p.decimals ?? (await tokenPrices([mint])).get(mint)?.decimals;
     if (decimals == null) throw new Error("Could not read this token's decimals from Jupiter.");
-    const q = await quote(a1, SOL_MINT, tokens * 10 ** decimals, slippage);
+    const q = await quote(mint, SOL_MINT, tokens * 10 ** decimals, slippage);
     const received = q.outAmount / LAMPORTS;
-    const { pnl, costOut } = applySell(book, { mint: a1, tokensIn: tokens, solOut: received, impact: q.priceImpactPct });
+    const { pnl, costOut } = applySell(book, { mint, tokensIn: tokens, solOut: received, impact: q.priceImpactPct });
     save(path, book);
-    return out({ side: "sell", mint: a1, symbol: p.symbol, tokens, sol: received, pnl, roi: (pnl / costOut) * 100, priceImpactPct: q.priceImpactPct, cash: book.cash }, () => {
+    return out({ side: "sell", mint, symbol: p.symbol, tokens, sol: received, pnl, roi: (pnl / costOut) * 100, priceImpactPct: q.priceImpactPct, cash: book.cash }, () => {
       console.log(`${c.red("Sold")} ${c.bold(compact(tokens))} ${c.bold(p.symbol)} for ${sol(received)}  ${signed(pnl, `${plus(pnl)} SOL (${pct((pnl / costOut) * 100)})`)}`);
       if (q.priceImpactPct > 3) console.log(c.yellow(`Price impact ${q.priceImpactPct.toFixed(2)}%.`));
       console.log(c.dim(`Paper SOL: ${sol(book.cash)}`));
