@@ -2,7 +2,7 @@
 
 Practise Solana memecoin trading with fake SOL at real prices. Every buy and sell is filled at a live Jupiter quote, including price impact, so a trade that would move a thin pool in real life moves it here too.
 
-![Node 22+](https://img.shields.io/badge/node-%E2%89%A522-5FA04E?logo=node.js&logoColor=white) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-2ea44f) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Website](https://img.shields.io/badge/website-blixtrade.github.io-8b5cf6)](https://blixtrade.github.io/memecoin-paper-trading/)
+[![npm version](https://img.shields.io/npm/v/memecoin-paper-trading?color=14f195)](https://www.npmjs.com/package/memecoin-paper-trading) [![npm downloads](https://img.shields.io/npm/dm/memecoin-paper-trading)](https://www.npmjs.com/package/memecoin-paper-trading) ![Node 22+](https://img.shields.io/badge/node-%E2%89%A522-5FA04E?logo=node.js&logoColor=white) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-2ea44f) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Website](https://img.shields.io/badge/website-blixtrade.github.io-8b5cf6)](https://blixtrade.github.io/memecoin-paper-trading/)
 
 > Free and open source, part of the [Blix Trade](https://github.com/blixtrade) toolkit. For the live version with AI ratings on every coin, wallet tracking and one-click trading at 0% fees, see **[BLIX, the Solana memecoin terminal](https://blixvip.com/memecoin-paper-trading?utm_source=github&utm_medium=readme&utm_campaign=memecoin-paper-trading)**.
 
@@ -18,10 +18,10 @@ Practise Solana memecoin trading with fake SOL at real prices. Every buy and sel
 
 You need [Node.js](https://nodejs.org) 22 or newer. There is nothing else to install: no dependencies, no API keys.
 
-Run it straight from GitHub:
+Run it with npx (no install):
 
 ```bash
-npx -y github:blixtrade/memecoin-paper-trading buy <mint> 0.5
+npx -y memecoin-paper-trading buy <mint> 0.5
 ```
 
 Or clone it:
