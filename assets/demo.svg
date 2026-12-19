@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="342" viewBox="0 0 820 342" role="img" aria-label="blixtrade/memecoin-paper-trading — Terminal paper trading at real Jupiter quotes">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0f19"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <rect width="820" height="342" rx="12" fill="url(#bg)" stroke="#1f2937" stroke-width="1.5"/>
+  <rect width="820" height="36" rx="12" fill="#161b26"/>
+  <rect y="24" width="820" height="12" fill="#161b26"/>
+  <circle cx="20" cy="18" r="5.5" fill="#ef4444"/>
+  <circle cx="38" cy="18" r="5.5" fill="#f59e0b"/>
+  <circle cx="56" cy="18" r="5.5" fill="#22c55e"/>
+  <text x="410" y="22" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12">blixtrade/memecoin-paper-trading — Terminal paper trading at real Jupiter quotes</text>
+  <text x="22" y="68" fill="#38bdf8" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13" font-weight="700">$&#160;paper&#160;buy&#160;9hjBLBrc7WZW2H8UQvBAvG5WiTZotXUv2Bdcn4f4pump&#160;1</text>
+  <text x="22" y="90" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13">Bought&#160;5.2K&#160;DCTY&#160;for&#160;1.0000&#160;SOL&#160;&#160;via&#160;Meteora&#160;DLMM</text>
+  <text x="22" y="112" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13">Paper&#160;SOL&#160;left:&#160;9.0000&#160;SOL</text>
+  <text x="22" y="134" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13"></text>
+  <text x="22" y="156" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13">$&#160;paper&#160;buy&#160;DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263&#160;0.5</text>
+  <text x="22" y="178" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13">Bought&#160;15.72M&#160;Bonk&#160;for&#160;0.5000&#160;SOL&#160;&#160;via&#160;BisonFi&#160;→&#160;Scorch</text>
+  <text x="22" y="200" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13">Paper&#160;SOL&#160;left:&#160;8.5000&#160;SOL</text>
+  <text x="22" y="222" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13"></text>
+  <text x="22" y="244" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13">$&#160;paper&#160;portfolio</text>
+  <text x="22" y="266" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13"></text>
+  <text x="22" y="288" fill="#cbd5e1" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13">Paper&#160;portfolio&#160;&#160;~/.blix-paper/portfolio.json</text>
+</svg>
