@@ -7,6 +7,13 @@ import { quote, tokenPrices } from "../lib/jupiter.js";
 import { resolveSymbol, symbolOf } from "../lib/tokens.js";
 import { applyBuy, applySell, checkBook, findPosition, newBook, valuation } from "../lib/book.js";
 
+if (process.argv.includes("--version") || process.argv.includes("-v")) {
+  const { readFileSync: _rfs } = await import("node:fs");
+  const { version: _v } = JSON.parse(_rfs(new URL("../package.json", import.meta.url), "utf8"));
+  console.log(_v);
+  process.exit(0);
+}
+
 const HELP = `memecoin-paper-trading: practise Solana memecoin trades with fake SOL at real prices
 
 Usage:
