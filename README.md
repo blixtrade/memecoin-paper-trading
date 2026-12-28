@@ -16,7 +16,8 @@
 
 <p align="center">
   <b><a href="https://blixtrade.github.io">🌐 Live Web Scanner</a></b> ·
-  <b><a href="https://github.com/blixtrade">🛠️ All 45+ Blix Trade Tools</a></b> ·
+  <b><a href="https://github.com/blixtrade">🛠️ All 45+ Blix Trade Tools</a></b> ·  <b><a href="https://memecoinapi.com/?utm_source=github&utm_medium=readme&utm_campaign=memecoin-paper-trading">🔌 Memecoin API</a></b> ·
+
   <b><a href="https://blixvip.com/?utm_source=github&utm_medium=memecoin-paper-trading">⚡ Open BLIX (0% Fees)</a></b> ·
   <b><a href="https://github.com/blixtrade/memecoin-paper-trading/issues">🤝 Good First Issues</a></b>
 </p>
@@ -29,6 +30,10 @@ Practise Solana memecoin trading with fake SOL at real prices. Every buy and sel
 
 <p align="center">
   <img src="assets/demo.svg" alt="memecoin-paper-trading terminal demo" width="820">
+</p>
+
+<p align="center">
+  <b>Building a bot, scanner, or AI agent?</b> <a href="https://memecoinapi.com/?utm_source=github&utm_medium=readme&utm_campaign=memecoin-paper-trading"><b>memecoinapi.com</b></a> gives you 88 hosted Solana, pump.fun &amp; multi-chain endpoints + live WebSocket + hosted MCP. &nbsp;<a href="https://memecoinapi.com/keys?utm_source=github&utm_medium=readme&utm_campaign=memecoin-paper-trading"><b>Get an API key &rarr;</b></a>
 </p>
 
 > Free and open source, part of the [Blix Trade](https://github.com/blixtrade) toolkit. For the live version with AI ratings on every coin, wallet tracking and one-click trading at 0% fees, see **[BLIX, the Solana memecoin terminal](https://blixvip.com/memecoin-paper-trading?utm_source=github&utm_medium=readme&utm_campaign=memecoin-paper-trading)**.
@@ -203,6 +208,8 @@ Pull requests are welcome, and first-timers are too. Pick an issue labelled [goo
 | [pump-fun-mcp](https://github.com/blixtrade/pump-fun-mcp) | An MCP server that gives Claude, Cursor and other AI assistants six Solana memecoin research tools: token info, rug check, top holders, a screener, whale trades and wallet trades. |
 
 Want all of this in one place, live, with AI on every coin? **[Open BLIX](https://blixvip.com/?utm_source=github&utm_medium=readme&utm_campaign=memecoin-paper-trading)**: the Solana memecoin terminal with 0% trading fees.
+
+Need programmatic data for bots, dashboards, or agents? **[memecoinapi.com](https://memecoinapi.com/?utm_source=github&utm_medium=readme-footer&utm_campaign=memecoin-paper-trading)** — 88 Solana, pump.fun & multi-chain endpoints + live WebSocket ([get an API key →](https://memecoinapi.com/keys?utm_source=github&utm_medium=readme-footer&utm_campaign=memecoin-paper-trading)).
 
 ## Disclaimer
 
